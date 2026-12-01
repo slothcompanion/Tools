@@ -1,0 +1,31 @@
+---
+title: "Monthly churn review"
+format: html
+params:
+  region: "All"
+---
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+library(tidyverse)
+cust <- read_csv("data/customers_clean.csv", show_col_types = FALSE)
+if (params$region != "All") cust <- filter(cust, region == params$region)
+rate <- mean(cust$churned)
+```
+
+## Headline
+
+Churn is **`r scales::percent(rate, 0.1)`** for `r params$region` customers.
+The top driver is support load: each extra ticket raises churn odds about 26%.
+
+```{r}
+#| label: by-segment
+#| echo: false
+cust |> group_by(segment) |> summarise(churn_rate = round(mean(churned), 3)) |>
+  knitr::kable()
+```
+
+<!-- Render one report per region from a terminal:
+quarto render 23_report.qmd -P region:West --output churn_West.html -->

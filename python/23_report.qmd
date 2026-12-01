@@ -1,0 +1,36 @@
+---
+title: "Monthly churn review"
+format: html
+jupyter: python3
+params:
+  region: "All"
+---
+
+```{python}
+#| tags: [parameters]
+region = "All"                       # quarto render ... -P region:West overrides
+```
+
+```{python}
+#| label: setup
+#| echo: false
+import pandas as pd
+cust = pd.read_csv("data/customers_clean.csv")
+if region != "All":
+    cust = cust[cust["region"] == region]
+rate = cust["churned"].mean()
+```
+
+## Headline
+
+Churn is **`{python} f"{rate:.1%}"`** for `{python} region` customers.
+The top driver is support load: each extra ticket raises churn odds about 26%.
+
+```{python}
+#| label: by-segment
+#| echo: false
+cust.groupby("segment")["churned"].mean().round(3).to_frame("churn_rate")
+```
+
+<!-- Render one report per region from a terminal:
+quarto render 23_report.qmd -P region:West --output churn_West.html -->

@@ -1,0 +1,9 @@
+use_case,business_value,time_criticality,risk_reduction,job_size,cost_k,benefit_k,p_success
+Churn early warning,8,8,5,5,180,900,0.7
+Pricing elasticity,13,5,3,8,320,1400,0.5
+Forecast automation,5,3,5,3,90,260,0.9
+Ticket triage with LLM,8,5,3,3,120,380,0.6
+Workforce planning,3,2,2,5,150,200,0.8
+Fraud screening,13,8,13,13,600,2600,0.5
+Marketing mix model,8,3,2,8,280,700,0.4
+Self-serve KPI layer,5,5,8,3,110,350,0.85
